@@ -98,6 +98,10 @@ function Layout({ children }) {
       }
       const unit = parts[1]
       const workplaceId = parts[2]
+      if (!supabase) {
+        setWorkplaceCrumbLabel(`Рабочее место #${workplaceId}`)
+        return
+      }
       const res = await supabase
         .from('workplace')
         .select('id, name, code')
@@ -124,6 +128,11 @@ function Layout({ children }) {
 
   const navContent = (
     <nav className="flex flex-col gap-5 text-sm text-grayText">
+      <div className="space-y-2">
+        <p className="text-[11px] uppercase tracking-[0.3em] text-grayText">Инженерный атлас</p>
+        <NavLink to="/scheme" onClick={() => setMobileNavOpen(false)} className={({ isActive }) => `block rounded-xl border px-4 py-2 transition ${isActive ? 'border-accent/60 bg-primary/25 text-accent' : 'border-border hover:border-accent/40 hover:text-accent'}`}>Схема</NavLink>
+        <NavLink to="/equipment" onClick={() => setMobileNavOpen(false)} className={({ isActive }) => `block rounded-xl border px-4 py-2 transition ${isActive ? 'border-accent/60 bg-primary/25 text-accent' : 'border-border hover:border-accent/40 hover:text-accent'}`}>Каталог оборудования</NavLink>
+      </div>
       {user && (
         <div className="space-y-2">
           <p className="text-[11px] uppercase tracking-[0.3em] text-grayText">Подразделения</p>
