@@ -4,9 +4,12 @@ import { useSupabase } from '../context/SupabaseProvider'
 export function useAuth() {
   const supabase = useSupabase()
   const [session, setSession] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(() => Boolean(supabase))
 
   useEffect(() => {
+    if (!supabase) {
+      return undefined
+    }
     let mounted = true
     supabase.auth.getSession().then(({ data }) => {
       if (mounted) {

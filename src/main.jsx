@@ -23,6 +23,7 @@ import SocialHubPage from './pages/SocialHubPage.jsx'
 import EmployeeWorkspacePage from './pages/EmployeeWorkspacePage.jsx'
 import WorkplacePage from './pages/WorkplacePage.jsx'
 import TrainingPage from './pages/TrainingPage.jsx'
+import SchemePage from './pages/SchemePage.jsx'
 
 const queryClient = new QueryClient()
 
@@ -43,14 +44,8 @@ createRoot(document.getElementById('root')).render(
                   </ProtectedRoute>
                 }
               />
-              <Route
-                path="equipment"
-                element={
-                  <ProtectedRoute>
-                    <EquipmentPage />
-                  </ProtectedRoute>
-                }
-              />
+              <Route path="equipment" element={<EquipmentPage />} />
+              <Route path="scheme" element={<SchemePage />} />
               <Route
                 path="roster"
                 element={
@@ -147,14 +142,9 @@ createRoot(document.getElementById('root')).render(
                   </ProtectedRoute>
                 }
               />
-              <Route
-                path=":unit/:section"
-                element={
-                  <ProtectedRoute>
-                    <UnitSectionPage />
-                  </ProtectedRoute>
-                }
-              />
+              <Route path=":unit/equipment" element={<EquipmentPage />} />
+              <Route path=":unit/scheme" element={<SchemePage />} />
+              <Route path=":unit/:section" element={<ProtectedRoute><UnitSectionPage /></ProtectedRoute>} />
             </Route>
           </Routes>
         </BrowserRouter>
