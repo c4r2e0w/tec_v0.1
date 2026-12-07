@@ -133,6 +133,8 @@ function UnitLandingPage() {
 
   useEffect(() => {
     if (unit !== 'ktc') {
+      // Reset data owned by the previous route when navigating between units.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setShiftSummary({
         loading: false,
         error: '',
